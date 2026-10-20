@@ -1,8 +1,9 @@
-# 🥪 Sandwich Maker — Project Plan
+# 🥪 Sandwich Maker 5000 - Project Plan
 ## Building Trust in Solar Energy in Rural South Africa
 
 ## 1. Project Overview
 
+### 1.1. What is our current idea?
 The Sandwich Maker is an interactive, portable educational system developed in Hagenberg, Austria, with the goal of supporting the adoption of solar energy in rural communities in South Africa.
 
 The project addresses an important challenge in the energy transition: **building understanding, confidence, and trust in solar-powered electricity systems.** For communities considering a transition to a solar-powered grid, understanding how electricity is generated, stored, distributed, and used can help people make informed decisions about their energy future.
@@ -14,6 +15,11 @@ The system consists of a portable suitcase with two main sections and a separate
 The docking station incorporates a solar panel to demonstrate how sunlight can be converted into electrical energy and used to charge the system.
 
 Ultimately, the Sandwich Maker aims to serve as a **bridge between solar technology and the community**, supporting conversations about the benefits, practical considerations, and reliability of a potential community-wide solar grid.
+
+### 1.2. How did we get to the main idea?
+Before we came to the final conclusion of the idea we wanted to work on. The team created a few ideas before, pitched all the ideas and creating a final outcome. The following 3 ideas were presented:
+- An idea where the magnets are being put in and connecting with the system, which creates an interaction with the software.
+- A tablet kind of idea where everything is connected together into 1 device. When the system is delivered the idea is to give them a DIY and let them build the system on their own.
 
 ## 2. Project Objectives
 
@@ -53,7 +59,7 @@ The Sandwich Maker should not assume that communities are opposed to solar energ
 
 The Sandwich Maker consists of three main components.
 
-### 4.1. Bottom Section — Interactive Electrical System
+### 4.1. Bottom Section - Interactive Electrical System
 
 The bottom section contains the electronics and a magnetic surface where users can place and rearrange magnetic components.
 
@@ -75,7 +81,7 @@ These components represent simplified parts of an electrical system, such as sol
 
 **Expected outcome:** A physical interface that allows users to experiment with the basic building blocks of a solar-powered electrical system.
 
-### 4.2. Upper Section — Touchscreen and Educational Software
+### 4.2. Upper Section - Touchscreen and Educational Software
 
 The upper section contains a touchscreen running simple, interactive educational software.
 
@@ -102,7 +108,7 @@ These activities should use realistic examples without implying that the simplif
 
 **Expected outcome:** An accessible digital learning experience that helps community members connect the physical demonstration to the practical use of solar energy.
 
-### 4.3. Docking Station — Solar-Powered Charging
+### 4.3. Docking Station - Solar-Powered Charging
 
 The docking station contains a solar panel and provides a designated place to store and charge the suitcase.
 
@@ -125,13 +131,92 @@ In addition to its practical function, it offers a real-world demonstration of s
 
 **Expected outcome:** A functioning charging solution that reinforces the project's educational message through a visible, practical example.
 
+### 4.4. Possible Electrical Solution
+
+The electrical solution should support the Sandwich Maker's educational purpose while remaining reliable, safe, portable, and easy to maintain. The following components are possible solutions that can be investigated during the prototyping phase.
+
+#### Magnetic Keys - NFC Reading
+
+The magnetic keys represent different components of a simplified solar-powered electrical system, such as solar panels, batteries, electrical connections, and household appliances.
+
+- **Technology:** Near-field communication (NFC).
+- **Interaction:** Each key contains an NFC tag with a unique identifier. When a user places the key on or into a designated reading element, an NFC reader detects the tag.
+- **Processing:** A microcontroller processes the detected identifier and determines which component the user has selected.
+- **Software integration:** The microcontroller sends the detected component information to the touchscreen software, which updates the visual representation of the electrical system.
+- **Educational application:** Users can combine different components to explore how electricity is generated, stored, distributed, and consumed.
+
+NFC provides a potential way to identify individual keys without requiring each key to contain its own power source. However, the reading distance is limited, and the design must ensure that the tags and readers are positioned correctly. If keys need to be detected at multiple positions simultaneously, each position may require its own reader or another identification method.
+
+#### Touchscreen - User Interface
+
+The touchscreen provides the main digital interface for the educational experience.
+
+- **Technology:** A touchscreen connected to a suitable computing platform, such as a single-board computer or embedded system.
+- **Interaction:** Users navigate educational activities, view instructions, and explore the effects of their physical interactions.
+- **Processing:** The software receives component information from the microcontroller and updates the displayed electrical configuration.
+- **Feedback:** The interface explains what happens when components are connected and provides visual feedback about the resulting system.
+- **Educational application:** Users can explore scenarios such as powering a light with solar energy, storing energy in a battery, or supplying electricity to multiple households.
+
+The software should use simple visualizations, clear instructions, and locally relevant examples. It should also distinguish between simplified educational models and the behaviour of a real solar-powered electricity grid. The software should support the designs created in Lleida to continue the project as scheduled.
+
+#### Battery - Portable Power Supply
+
+A rechargeable battery supplies power to the electronic components, allowing the Sandwich Maker to operate independently of a permanent power connection.
+
+- **Technology:** A rechargeable battery selected according to the power requirements of the touchscreen, microcontroller, NFC readers, and other electronics.
+- **Power management:** Suitable charging and protection electronics regulate charging and help protect against overcharging, excessive discharge, overcurrent, and short circuits.
+- **Charging:** The battery is charged through the docking station, which incorporates a solar panel and an appropriate charging controller.
+- **Portability:** The battery enables the suitcase to be used in rural community locations where a reliable mains electricity connection may not be available.
+- **Monitoring:** Where practical, the system can display the remaining battery level and indicate when charging is required.
+
+The battery capacity should be determined by measuring the expected power consumption and defining the required operating time per charge. The solar panel and charging electronics must be sized to meet these requirements under realistic sunlight conditions.
+
+#### Microcontroller - Hardware Coordination
+
+A microcontroller coordinates the physical interaction system and communicates with the touchscreen software.
+
+- Reads the identifiers detected by the NFC readers.
+- Determines which magnetic keys have been placed on the interaction surface.
+- Sends component information to the computing platform.
+- Monitors relevant hardware states where required.
+- Provides a clear communication interface between the physical components and the software.
+
+A suitable microcontroller should be selected based on the number of NFC readers, communication interfaces, processing requirements, and available power. Currently the consideration is between a Raspberry PI 5 and ESP32. But at the moment a Raspberry PI 5 should be efficiënt enough for our solution.
+
+#### Solar Docking Station - Charging System
+
+The docking station demonstrates the practical use of solar energy while providing a charging solution for the suitcase.
+
+- A solar panel converts sunlight into electrical energy.
+- A suitable solar charge controller regulates the energy supplied to the battery.
+- Battery protection circuitry helps maintain safe charging conditions.
+- A docking connector provides a reliable electrical connection between the station and the suitcase.
+
+The system should be designed so that the solar panel charges the battery through the appropriate control electronics rather than connecting the panel directly to the battery. Charging performance should be tested under different lighting conditions to establish realistic expectations for operating time and recharge time.
+
+#### Overall System Interaction
+
+The proposed system follows this sequence:
+
+1. The user places a magnetic key on or into a designated interaction point.
+2. The NFC reader detects the key's identifier.
+3. The microcontroller processes the identifier and communicates it to the touchscreen software.
+4. The software updates the visual representation of the electrical system.
+5. The touchscreen explains the result and guides the user through the next step.
+6. The battery powers the system during operation and can be recharged through the solar-powered docking station.
+
+This architecture separates the physical interaction, hardware coordination, educational software, and power supply into manageable components. Each subsystem can therefore be prototyped and tested independently before the complete system is integrated.
+
+Before creating the final system, it's good to experiment with the provided hardware to test what works and do not work to make sure the current version is alligning with official part.
+
+
 ## 5. Community Engagement Strategy
 
 The Sandwich Maker should be used as part of a broader community engagement process rather than as a standalone sales or persuasion tool.
 
 The goal is to help residents understand the technology, express their concerns, and participate in discussions about the proposed energy system.
 
-### Phase 1 — Listen and Understand
+### Phase 1 - Listen and Understand
 
 Before demonstrating the technology, engage community members in conversations about their current experiences with electricity and their expectations for a potential solar grid.
 
@@ -144,7 +229,7 @@ Topics may include:
 
 **Outcome:** A clearer understanding of local needs and concerns that can inform the demonstration.
 
-### Phase 2 — Demonstrate and Explore
+### Phase 2 - Demonstrate and Explore
 
 Introduce the Sandwich Maker and allow participants to interact with the physical components.
 
@@ -152,7 +237,7 @@ Rather than presenting a one-way explanation, invite participants to build simpl
 
 **Outcome:** Participants gain practical experience and an opportunity to explore how solar electricity systems work.
 
-### Phase 3 — Connect the Demonstration to Everyday Life
+### Phase 3 - Connect the Demonstration to Everyday Life
 
 Use familiar scenarios to explain how solar-powered electricity could support daily activities.
 
@@ -167,7 +252,7 @@ Explain that the feasibility of each application depends on the actual system de
 
 **Outcome:** Participants can relate the technology to potential benefits and practical limitations in their own community.
 
-### Phase 4 — Address Questions and Concerns
+### Phase 4 - Address Questions and Concerns
 
 Provide space for open discussion. Questions should be welcomed, including concerns about whether the system will work reliably and who will be responsible for maintaining it.
 
@@ -183,7 +268,7 @@ Do not promise benefits or performance levels that have not been verified for th
 
 **Outcome:** Participants have a clearer understanding of the opportunities, trade-offs, and unanswered questions.
 
-### Phase 5 — Support Informed Community Decisions
+### Phase 5 - Support Informed Community Decisions
 
 The final objective is not simply to convince residents to accept solar technology. It is to help them make an informed decision about whether the proposed solution meets their needs.
 
@@ -211,7 +296,7 @@ This requires opportunities for continued discussion, transparent information ab
 
 ## 7. Project Work Packages
 
-### WP1 — Community Research and Requirements
+### WP1 - Community Research and Requirements
 - Identify the intended users and relevant community context.
 - Research local energy needs and concerns.
 - Define the learning objectives and demonstration scenarios.
@@ -220,7 +305,7 @@ This requires opportunities for continued discussion, transparent information ab
 
 **Deliverable:** Community-informed requirements specification.
 
-### WP2 — Educational Concept and Interaction Design
+### WP2 - Educational Concept and Interaction Design
 - Develop a narrative for the demonstration.
 - Design magnetic components representing key parts of an electrical system.
 - Create visual explanations of solar generation, storage, and consumption.
@@ -229,7 +314,7 @@ This requires opportunities for continued discussion, transparent information ab
 
 **Deliverable:** Educational concept, activity descriptions, and interaction design.
 
-### WP3 — Hardware Development
+### WP3 - Hardware Development
 - Select the controller, sensors, and electronic components.
 - Develop the magnetic interaction interface.
 - Implement the hardware needed for the educational demonstrations.
@@ -237,7 +322,7 @@ This requires opportunities for continued discussion, transparent information ab
 
 **Deliverable:** Functional interactive hardware prototype.
 
-### WP4 — Software Development
+### WP4 - Software Development
 - Design the touchscreen interface.
 - Implement educational activities and visual feedback.
 - Integrate hardware communication.
@@ -246,7 +331,7 @@ This requires opportunities for continued discussion, transparent information ab
 
 **Deliverable:** Functional educational software prototype.
 
-### WP5 — Suitcase and Docking Station
+### WP5 - Suitcase and Docking Station
 - Design the suitcase layout and component mounting.
 - Integrate the touchscreen and electronics.
 - Select the battery, solar panel, and charging electronics.
@@ -255,7 +340,7 @@ This requires opportunities for continued discussion, transparent information ab
 
 **Deliverable:** Portable, integrated prototype with solar-powered charging.
 
-### WP6 — Community Testing and Evaluation
+### WP6 - Community Testing and Evaluation
 - Conduct demonstrations with representative participants.
 - Observe usability and engagement.
 - Assess understanding of key electrical concepts before and after the activities.
@@ -264,7 +349,7 @@ This requires opportunities for continued discussion, transparent information ab
 
 **Deliverable:** Evaluation report and prioritized improvements.
 
-### WP7 — Finalization and Handover
+### WP7 - Finalization and Handover
 - Resolve high-priority issues.
 - Finalize the educational content.
 - Prepare operating and maintenance instructions.
