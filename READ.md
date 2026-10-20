@@ -1,0 +1,2 @@
+# Sandwich maker project
+The sandwich maker is a project which is going to be build in Hagenberg, Austria. The sandwich makers goal is to create an understanding of what the basics of electricity is on a low level.
