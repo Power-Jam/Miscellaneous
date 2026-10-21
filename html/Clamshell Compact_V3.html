@@ -1,0 +1,402 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Clamshell Compact</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one product viewer stage, two control strips under it, feature notes in a wrapping grid */
+:root{
+  --bg:#ECEEE8; --surface:#F7F8F4; --fg:#1C211F; --muted:#56605B; --line:#D3D7CF;
+  --accent:#D98A1C; --accent-ink:#8F5306; --stage:#E2E5DD;
+  --font-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131715; --surface:#1B201E; --fg:#E7EBE5; --muted:#A1ABA5; --line:#2E3532;
+  --accent:#F0A63A; --accent-ink:#F5BE6E; --stage:#1A1F1D; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#131715; --surface:#1B201E; --fg:#E7EBE5; --muted:#A1ABA5; --line:#2E3532;
+  --accent:#F0A63A; --accent-ink:#F5BE6E; --stage:#1A1F1D; color-scheme:dark }
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--font-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.05;margin:4px 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.lede{margin:0;max-width:64ch;color:var(--muted)}
+.dims{display:flex;gap:8px;flex-wrap:wrap}
+.dims span{font-family:var(--font-mono);font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-variant-numeric:tabular-nums}
+.stage{position:relative;height:clamp(380px,64vh,680px);border-radius:14px;background:radial-gradient(120% 90% at 50% 30%, var(--surface), var(--stage));overflow:hidden;border:1px solid var(--line)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.hint{position:absolute;left:14px;bottom:12px;font-size:12px;color:var(--muted);pointer-events:none}
+.tag{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--fg);color:var(--bg);font-family:var(--font-mono);font-size:13px;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--bg) 70%, transparent);transition:opacity .2s}
+.dimlabel{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--font-mono);font-size:12px;padding:4px 8px;border-radius:6px;background:var(--surface);color:var(--fg);border:1px solid var(--line);pointer-events:none;font-variant-numeric:tabular-nums;transition:opacity .2s}
+.fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.controls label{font-weight:600}
+.slider{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.slider input{width:100%;accent-color:var(--accent)}
+.steps{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.state{font-family:var(--font-mono);font-size:13px;color:var(--accent-ink);min-width:15ch}
+button{font:600 15px var(--font-body);padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;min-height:44px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#1C1408}
+button[aria-pressed="true"]{border-color:var(--fg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.choose{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.choose .lbl{font-weight:600;margin-right:4px}
+.choose button{font-size:14px;padding:8px 12px;min-height:44px}
+.choose button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.choose .help{flex:1 1 220px;min-width:0;color:var(--muted);font-size:14px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px 28px;margin:0;padding:0;list-style:none}
+.notes li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;min-width:0}
+.notes .n{width:26px;height:26px;border-radius:50%;background:var(--fg);color:var(--bg);font-family:var(--font-mono);font-size:13px;display:flex;align-items:center;justify-content:center}
+.notes b{display:block;font-family:var(--font-display);font-weight:600;font-size:17px}
+.notes p{margin:2px 0 0;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion: reduce){.tag,.dimlabel{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">PPS microgrid learning device · version G</div>
+      <h1>Clamshell Compact</h1>
+      <p class="lede">The case is now sized around the 10.1" CrowPanel display, so the whole device is about the size of the screen. Five square parts on cords, but only three magnetic cradles: choosing the right three is the lesson. A life-size hand sits next to it for scale.</p>
+    </div>
+    <div class="dims"><span>28.4 × 20 × 6.6 cm closed</span><span>≈ 2.2 kg</span><span>CrowPanel 10.1" · 248 × 147 mm</span></div>
+  </header>
+
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="3D model of the compact clamshell learning device next to an average adult hand"></canvas>
+    <div id="tags"></div>
+    <div class="hint">Drag to rotate · scroll or pinch to zoom</div>
+  </div>
+
+  <div class="controls">
+    <button class="primary" id="toggle" type="button">Close it</button>
+    <div class="slider">
+      <label for="fold">Fold sequence</label>
+      <input id="fold" type="range" min="0" max="1000" value="0">
+      <div class="steps"><span>In use</span><span>Parts dock</span><span>Lid folds</span><span>Locked</span></div>
+    </div>
+    <div class="state" id="state">In use</div>
+    <button id="hand" type="button" aria-pressed="true">Hand: on</button>
+    <button id="reset" type="button">Reset view</button>
+  </div>
+
+  <div class="controls choose" role="group" aria-label="Choose which parts sit on the three cradles">
+    <span class="lbl">On the cradles</span>
+    <button type="button" data-p="solar">Solar panel</button>
+    <button type="button" data-p="battery">Battery</button>
+    <button type="button" data-p="lamp">Lamp</button>
+    <button type="button" data-p="switch">Switch</button>
+    <button type="button" data-p="house">House</button>
+    <span class="help" id="help">Pick any three. The screen shows what the cradles detect.</span>
+  </div>
+
+  <ol class="notes">
+    <li><span class="n">1</span><div><b>CrowPanel 10.1" touchscreen</b><p>Elecrow ESP32-P4 HMI module, 248 × 147 mm, 1024 × 600 IPS, capacitive touch. It fills the lid with a thin bezel; the speaker slot runs under the screen.</p></div></li>
+    <li><span class="n">2</span><div><b>Hinge with a hard stop</b><p>Friction hinge holds any angle up to 110°. The display cable runs inside the barrel.</p></div></li>
+    <li><span class="n">3</span><div><b>Three identical cradles</b><p>Square, so any part fits any cradle. Four magnets pull a part in. The RFID reader under each insert tells the screen which part it is.</p></div></li>
+    <li><span class="n">4</span><div><b>Five pockets, five parts</b><p>Solar panel, battery, lamp, switch and house, each with its own pocket. Only three cradles exist, so learners must choose: sun panel, battery and lamp make the light work.</p></div></li>
+    <li><span class="n">5</span><div><b>Retracting string</b><p>Every part hangs on a short braided steel-core cord from its pocket and parks itself when let go. The cord carries no power.</p></div></li>
+    <li><span class="n">6</span><div><b>Handle is the lock</b><p>Lies flat at the front while open. Swing it up and its bar hooks over the lid: shut, locked, ready to carry.</p></div></li>
+    <li><span class="n">7</span><div><b>RFID plus 4 contacts</b><p>The RFID tag says what a part is. Four brass contacts, one per side, tell which way it is turned, so a battery placed the wrong way round can be flagged.</p></div></li>
+  </ol>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const stage=document.getElementById('stage'), canvas=document.getElementById('c');
+if(!window.THREE){stage.insertAdjacentHTML('beforeend','<div class="fallback">The 3D viewer could not load in this browser.</div>');return;}
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){stage.insertAdjacentHTML('beforeend','<div class="fallback">This browser has WebGL turned off, so the 3D model cannot be shown.</div>');return;}
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.setClearColor(0x000000,0);
+
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(32,1,.5,400);
+const HOME={pos:new THREE.Vector3(34,36,52),target:new THREE.Vector3(5,4,0)};
+camera.position.copy(HOME.pos);
+const controls=new THREE.OrbitControls(camera,canvas);
+controls.target.copy(HOME.target);
+controls.enableDamping=true;controls.dampingFactor=.08;
+controls.minDistance=20;controls.maxDistance=110;controls.maxPolarAngle=Math.PI*0.49;
+controls.enablePan=false;
+
+(function(){
+  const pm=new THREE.PMREMGenerator(renderer);
+  const env=new THREE.Scene();
+  env.add(new THREE.Mesh(new THREE.BoxGeometry(100,60,100),new THREE.MeshBasicMaterial({color:0x6f7570,side:THREE.BackSide})));
+  const panel=(w,h,x,y,z,ry,rx,c)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c,c,c),side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,0);env.add(m);};
+  panel(60,20,0,29,0,0,Math.PI/2,5);panel(30,30,-49,10,10,Math.PI/2,0,2.4);panel(30,20,40,8,-49,0,0,1.6);
+  scene.environment=pm.fromScene(env,0.04).texture;
+})();
+scene.add(new THREE.HemisphereLight(0xffffff,0x8d8a80,0.45));
+const sun=new THREE.DirectionalLight(0xfff4e2,1.6);
+sun.position.set(22,45,28);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-35,right:35,top:35,bottom:-35,near:5,far:120});
+sun.shadow.bias=-0.0004;sun.shadow.radius=5;scene.add(sun);
+const fill=new THREE.DirectionalLight(0xdfe8ff,0.35);fill.position.set(-30,20,-15);scene.add(fill);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(300,300),new THREE.ShadowMaterial({opacity:.22}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+/* ---------- helpers ---------- */
+function rr(w,d,r){const s=new THREE.Shape(),x=-w/2,y=-d/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+d-r);s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);s.lineTo(x+r,y+d);s.quadraticCurveTo(x,y+d,x,y+d-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s;}
+function rrPath(w,d,r){const p=new THREE.Path(),x=-w/2,y=-d/2;p.moveTo(x+r,y);p.lineTo(x+w-r,y);p.quadraticCurveTo(x+w,y,x+w,y+r);p.lineTo(x+w,y+d-r);p.quadraticCurveTo(x+w,y+d,x+w-r,y+d);p.lineTo(x+r,y+d);p.quadraticCurveTo(x,y+d,x,y+d-r);p.lineTo(x,y+r);p.quadraticCurveTo(x,y,x+r,y);return p;}
+function slab(w,d,h,r,b){const g=new THREE.ExtrudeGeometry(rr(w-2*b,d-2*b,Math.max(r-b,.1)),{depth:Math.max(h-2*b,.01),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:12});g.rotateX(-Math.PI/2);g.translate(0,b,0);g.computeVertexNormals();return g;}
+function frame(w,d,iw,id,h,r,b){b=b??.15;const s=rr(w,d,r);s.holes.push(rrPath(iw,id,Math.max(r-1,.25)));const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:2,curveSegments:12});g.rotateX(-Math.PI/2);g.translate(0,b,0);g.computeVertexNormals();return g;}
+function mesh(g,m,shadow=true){const o=new THREE.Mesh(g,m);o.castShadow=shadow;o.receiveShadow=true;return o;}
+function canvasTex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);}return t;}
+function rrect(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath();}
+
+/* ---------- materials ---------- */
+const plastic=new THREE.MeshStandardMaterial({color:0x3a4148,roughness:.55,metalness:.05});
+const plasticLight=new THREE.MeshStandardMaterial({color:0x4b545c,roughness:.5,metalness:.05});
+const rubber=new THREE.MeshStandardMaterial({color:0x17191b,roughness:.9});
+const trayMat=new THREE.MeshStandardMaterial({color:0x24292e,roughness:.8});
+const pocketMat=new THREE.MeshStandardMaterial({color:0x101214,roughness:.95});
+const alu=new THREE.MeshStandardMaterial({color:0xb9bec2,roughness:.3,metalness:.9});
+const abs=new THREE.MeshStandardMaterial({color:0xece8de,roughness:.45});
+const cordMat=new THREE.MeshStandardMaterial({color:0xd9822b,roughness:.75});
+const brass=new THREE.MeshStandardMaterial({color:0xd99a2b,roughness:.35,metalness:.7});
+const handleMat=new THREE.MeshStandardMaterial({color:0x1d2124,roughness:.45,metalness:.2});
+const bedTex=canvasTex(256,256,(x,w,h)=>{x.fillStyle='#c5ccce';x.fillRect(0,0,w,h);x.fillStyle='#8a979b';for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.beginPath();x.arc(32+i*64,32+j*64,5,0,7);x.fill();}},[6,2]);
+const bedMat=new THREE.MeshStandardMaterial({map:bedTex,roughness:.4,metalness:.55});
+const solarTex=canvasTex(384,384,(x,w,h)=>{x.fillStyle='#1b2e57';x.fillRect(0,0,w,h);const n=4,cw=w/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const g=x.createLinearGradient(i*cw,j*cw,(i+1)*cw,(j+1)*cw);g.addColorStop(0,'#24427c');g.addColorStop(1,'#16264a');x.fillStyle=g;x.fillRect(i*cw+4,j*cw+4,cw-8,cw-8);x.strokeStyle='rgba(190,205,230,.35)';x.lineWidth=2;for(let k=1;k<3;k++){x.beginPath();x.moveTo(i*cw+4,j*cw+k*cw/3);x.lineTo((i+1)*cw-4,j*cw+k*cw/3);x.stroke();}}});
+const solarWide=canvasTex(512,384,(x,w,h)=>{x.fillStyle='#1b2e57';x.fillRect(0,0,w,h);const cw=w/6,ch=h/4;for(let i=0;i<6;i++)for(let j=0;j<4;j++){const g=x.createLinearGradient(i*cw,j*ch,(i+1)*cw,(j+1)*ch);g.addColorStop(0,'#24427c');g.addColorStop(1,'#16264a');x.fillStyle=g;x.fillRect(i*cw+4,j*ch+4,cw-8,ch-8);}});
+
+/* ---------- part icons (shared by part tops and the screen) ---------- */
+function drawIcon(x,k,cx,cy,s,on){x.save();x.translate(cx,cy);x.scale(s,s);x.lineCap='round';x.lineJoin='round';x.globalAlpha*=on===false?.25:1;
+  if(k==='sun'){x.fillStyle='#f2b632';x.beginPath();x.arc(0,0,40,0,7);x.fill();x.strokeStyle='#f2b632';x.lineWidth=10;for(let i=0;i<8;i++){const a=i*Math.PI/4;x.beginPath();x.moveTo(Math.cos(a)*56,Math.sin(a)*56);x.lineTo(Math.cos(a)*78,Math.sin(a)*78);x.stroke();}}
+  if(k==='solar'){x.fillStyle='#24427c';x.fillRect(-60,-60,120,120);x.strokeStyle='#7fd1b9';x.lineWidth=6;x.strokeRect(-60,-60,120,120);x.strokeStyle='#6a86bd';x.lineWidth=3;for(let i=1;i<4;i++){x.beginPath();x.moveTo(-60+i*30,-60);x.lineTo(-60+i*30,60);x.stroke();x.beginPath();x.moveTo(-60,-60+i*30);x.lineTo(60,-60+i*30);x.stroke();}}
+  if(k==='battery'){x.strokeStyle='#e8f4f1';x.lineWidth=9;x.strokeRect(-36,-56,72,112);x.fillStyle='#e8f4f1';x.fillRect(-14,-70,28,14);x.fillStyle='#3fb57a';x.fillRect(-24,-10,48,56);}
+  if(k==='lamp'){x.strokeStyle='#f2c94c';x.fillStyle='#f2c94c';x.lineWidth=9;x.beginPath();x.arc(0,-14,34,Math.PI*.8,Math.PI*2.2);x.stroke();x.beginPath();x.moveTo(-18,24);x.lineTo(18,24);x.moveTo(-12,42);x.lineTo(12,42);x.stroke();}
+  if(k==='switch'){x.strokeStyle='#e8f4f1';x.lineWidth=9;x.beginPath();x.arc(-40,20,9,0,7);x.stroke();x.beginPath();x.arc(40,20,9,0,7);x.stroke();x.beginPath();x.moveTo(-32,14);x.lineTo(30,-28);x.stroke();}
+  if(k==='house'){x.strokeStyle='#e8f4f1';x.lineWidth=9;x.beginPath();x.moveTo(-52,4);x.lineTo(0,-42);x.lineTo(52,4);x.moveTo(-38,-6);x.lineTo(-38,48);x.lineTo(38,48);x.lineTo(38,-6);x.stroke();x.fillStyle='#f2b632';x.fillRect(-10,14,20,34);}
+  x.restore();}
+
+/* ---------- screen (1024×600, reacts to the cradles) ---------- */
+const sc=document.createElement('canvas');sc.width=1024;sc.height=600;const sx=sc.getContext('2d');
+const SLOTS=['solar','battery','lamp'];let placed=[true,true,true];
+function drawScreen(){const x=sx,w=1024,h=600;const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#17424b');g.addColorStop(1,'#0c2a31');x.fillStyle=g;x.fillRect(0,0,w,h);
+  const on=SLOTS.filter((k,i)=>placed[i]);const has=k=>on.includes(k);
+  const ok=has('solar')&&has('battery')&&has('lamp');
+  drawIcon(x,'sun',130,190,.9);
+  const arr=(a,b,l)=>{x.globalAlpha=l?1:.22;x.strokeStyle=l?'#7fd1b9':'#5c7d84';x.lineWidth=10;x.lineCap='round';x.beginPath();x.moveTo(a,190);x.lineTo(b,190);x.moveTo(b-18,172);x.lineTo(b,190);x.lineTo(b-18,208);x.stroke();x.globalAlpha=1;};
+  arr(225,295,has('solar'));drawIcon(x,'solar',380,190,.85,has('solar'));
+  arr(470,540,has('solar')&&has('battery'));drawIcon(x,'battery',625,190,.95,has('battery'));
+  arr(700,770,ok);
+  if(ok){const rg=x.createRadialGradient(870,176,10,870,176,120);rg.addColorStop(0,'rgba(255,214,110,.9)');rg.addColorStop(1,'rgba(255,214,110,0)');x.fillStyle=rg;x.fillRect(750,60,240,240);}
+  drawIcon(x,'lamp',870,190,1.1,ok);
+  SLOTS.forEach((k,i)=>{const cx=212+i*300,p=placed[i];rrect(x,cx-125,370,250,170,26);
+    const right=['solar','battery','lamp'].includes(k);x.fillStyle=!p?'#102f36':right?'#1f5a3e':'#5a2a1a';x.fill();
+    x.lineWidth=8;x.strokeStyle=!p?'#4d6c73':right?'#3fb57a':'#e0703e';x.setLineDash(p?[]:[18,14]);x.stroke();x.setLineDash([]);
+    if(p){drawIcon(x,k,cx-30,455,.6);x.fillStyle=right?'#3fb57a':'#e0703e';x.beginPath();x.arc(cx+76,455,30,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=9;x.beginPath();
+      if(right){x.moveTo(cx+62,455);x.lineTo(cx+73,467);x.lineTo(cx+92,443);}else{x.moveTo(cx+64,443);x.lineTo(cx+88,467);x.moveTo(cx+88,443);x.lineTo(cx+64,467);}x.stroke();}
+    x.strokeStyle=p?'#cfeee2':'#4d6c73';x.lineWidth=5;for(let r=1;r<4;r++){x.beginPath();x.arc(cx-104,392,r*9,Math.PI*1.75,Math.PI*2.25);x.stroke();}});
+  if(window.__screenTex)window.__screenTex.needsUpdate=true;}
+drawScreen();
+const screenTex=new THREE.CanvasTexture(sc);screenTex.encoding=THREE.sRGBEncoding;screenTex.anisotropy=8;window.__screenTex=screenTex;
+const screenMat=new THREE.MeshStandardMaterial({map:screenTex,emissive:0xffffff,emissiveMap:screenTex,emissiveIntensity:.85,roughness:.12,metalness:0});
+
+/* ---------- dimensions (cm) ---------- */
+const W=28.4, DP=20, HW=W/2, HD=DP/2, D=4.0;   // case width, depth, deck height
+const device=new THREE.Group();scene.add(device);
+const body=mesh(slab(W,DP,3.7,2,.4),plastic);body.position.y=.3;device.add(body);
+const rim=mesh(frame(W,DP,W-1.8,DP-1.8,.5,2),plasticLight);rim.position.y=D;device.add(rim);
+const RIM_TOP=D+.8;
+[[-HW+2.4,-HD+2.4],[HW-2.4,-HD+2.4],[-HW+2.4,HD-2.4],[HW-2.4,HD-2.4]].forEach(([x,z])=>{const f=mesh(new THREE.CylinderGeometry(.9,1,.3,24),rubber);f.position.set(x,.15,z);device.add(f);});
+
+/* layout: bed with 3 cradles at the back, tray with 5 pockets at the front */
+const BED_Z=-4.3, TRAY_Z=4.5, PART=4.4;
+const bedBorder=mesh(new THREE.PlaneGeometry(25.6,8.2),trayMat,false);bedBorder.rotation.x=-Math.PI/2;bedBorder.position.set(0,D+.005,BED_Z);device.add(bedBorder);
+const bed=mesh(new THREE.PlaneGeometry(25,7.6),bedMat,false);bed.rotation.x=-Math.PI/2;bed.position.set(0,D+.01,BED_Z);device.add(bed);
+const tray=mesh(new THREE.PlaneGeometry(25.6,6.6),trayMat,false);tray.rotation.x=-Math.PI/2;tray.position.set(0,D+.005,TRAY_Z);device.add(tray);
+const POCKET_X=[-10.2,-5.1,0,5.1,10.2];
+POCKET_X.forEach(px=>{const p=mesh(new THREE.PlaneGeometry(4.8,4.8),pocketMat,false);p.rotation.x=-Math.PI/2;p.position.set(px,D+.012,TRAY_Z);device.add(p);
+  const gr=mesh(new THREE.CylinderGeometry(.32,.32,.14,20),brass);gr.position.set(px,D+.07,TRAY_Z-2.05);device.add(gr);});
+
+/* three identical square cradles: rim, RFID insert, 4 magnets, 4 orientation contacts, status light */
+const CRADLE_X=[-8,0,8];
+const cradleMat=new THREE.MeshStandardMaterial({color:0xc9ced2,roughness:.28,metalness:.85});
+const magnetMat=new THREE.MeshStandardMaterial({color:0xe6e9ec,roughness:.12,metalness:1});
+const insertTex=canvasTex(256,256,(x,w,h)=>{x.fillStyle='#2c3237';x.fillRect(0,0,w,h);x.strokeStyle='#4d565d';x.lineWidth=5;for(let i=0;i<5;i++){const m=52+i*12;rrect(x,m,m,w-2*m,h-2*m,10);x.stroke();}});
+const insertMat=new THREE.MeshStandardMaterial({map:insertTex,roughness:.75,metalness:.2});
+const LEDS=[];
+CRADLE_X.forEach(cx=>{const g=new THREE.Group();g.position.set(cx,D+.01,BED_Z);device.add(g);
+  const ins=mesh(new THREE.PlaneGeometry(4.8,4.8),insertMat,false);ins.rotation.x=-Math.PI/2;ins.position.y=.006;g.add(ins);
+  g.add(mesh(frame(5.8,5.8,4.8,4.8,.05,.6,.12),cradleMat,false));
+  [[-1.6,-1.6],[1.6,-1.6],[-1.6,1.6],[1.6,1.6]].forEach(([x,z])=>{const m=mesh(new THREE.CylinderGeometry(.42,.42,.06,28),magnetMat,false);m.position.set(x,.03,z);g.add(m);});
+  [[0,-2.05],[0,2.05],[-2.05,0],[2.05,0]].forEach(([x,z])=>{const c=mesh(new THREE.CylinderGeometry(.16,.16,.08,16),brass,false);c.position.set(x,.04,z);g.add(c);});
+  const led=new THREE.MeshStandardMaterial({color:0x1d2a24,emissive:0x3fd17f,emissiveIntensity:0,roughness:.3});LEDS.push(led);
+  const l=mesh(new THREE.PlaneGeometry(2.4,.18),led,false);l.rotation.x=-Math.PI/2;l.position.set(0,.31,2.75);g.add(l);
+});
+const barrel=mesh(new THREE.CylinderGeometry(.6,.6,W-4,32),plasticLight);barrel.rotation.z=Math.PI/2;barrel.position.set(0,RIM_TOP,-HD-.1);device.add(barrel);
+const usb=mesh(new THREE.BoxGeometry(.2,.5,1.1),rubber);usb.position.set(HW+.02,2.2,-5);device.add(usb);
+
+/* ---------- lid ---------- */
+const lid=new THREE.Group();lid.position.set(0,RIM_TOP,-HD);device.add(lid);
+const LT=1.7;
+const lidShell=mesh(slab(W,DP,LT,2,.4),plastic);lidShell.position.set(0,0,HD);lid.add(lidShell);
+// CrowPanel module glass 24.8 × 14.7, active area ≈ 22.3 × 12.5 (1024×600)
+const glass=mesh(new THREE.PlaneGeometry(24.8,14.7),new THREE.MeshStandardMaterial({color:0x0b0d0e,roughness:.15,metalness:.1}),false);
+glass.rotation.x=Math.PI/2;glass.position.set(0,-.012,11.65);lid.add(glass);
+const screen=mesh(new THREE.PlaneGeometry(22.3,12.5),screenMat,false);screen.rotation.x=Math.PI/2;screen.position.set(0,-.02,11.65);lid.add(screen);
+const grilleTex=canvasTex(512,32,(c,w,h)=>{c.fillStyle='#16191b';c.fillRect(0,0,w,h);c.fillStyle='#3a3f44';for(let i=0;i<40;i++){c.beginPath();c.arc(8+i*12.6,16,3.4,0,7);c.fill();}});
+const grille=mesh(new THREE.PlaneGeometry(14,.9),new THREE.MeshStandardMaterial({map:grilleTex,roughness:.6}),false);grille.rotation.x=Math.PI/2;grille.position.set(0,-.012,2.6);lid.add(grille);
+[[-HW+1.6,1.3],[HW-1.6,1.3],[-HW+1.6,DP-1.3],[HW-1.6,DP-1.3]].forEach(([x,z])=>{const s=mesh(new THREE.CylinderGeometry(.45,.45,.1,16),rubber,false);s.position.set(x,-.05,z);lid.add(s);});
+const lidSolar=mesh(new THREE.PlaneGeometry(18,11),new THREE.MeshStandardMaterial({map:solarWide,roughness:.18,metalness:.4}),false);lidSolar.rotation.x=-Math.PI/2;lidSolar.position.set(0,LT+.01,9.4);lid.add(lidSolar);
+const solarRim=mesh(frame(18.9,11.9,18,11,.05,.5,.1),alu,false);solarRim.position.set(0,LT-.06,9.4);lid.add(solarRim);
+for(let i=0;i<4;i++){const m=new THREE.MeshStandardMaterial({color:0x2b2f2d,emissive:i<3?0x3fb57a:0,emissiveIntensity:1.2,roughness:.3});const l=mesh(new THREE.SphereGeometry(.24,16,10),m,false);l.position.set(-2.1+i*1.4,LT+.02,17.3);l.scale.y=.4;lid.add(l);}
+[[-HW+1.1,.9],[HW-1.1,.9],[-HW+1.1,DP-.9],[HW-1.1,DP-.9]].forEach(([x,z])=>{const b=mesh(new THREE.CylinderGeometry(.9,.9,.2,24),rubber);b.position.set(x,LT+.05,z);lid.add(b);});
+
+/* ---------- handle ---------- */
+const HP=new THREE.Vector3(0,2.1,HD-3.3);
+const LID_TOP=RIM_TOP+LT, LOCK=new THREE.Vector2(LID_TOP+.55-HP.y, (HD-.9)-HP.z); // dy, dz
+const HL=Math.hypot(LOCK.x,LOCK.y);
+const handle=new THREE.Group();handle.position.copy(HP);device.add(handle);
+[-HW-.55,HW+.55].forEach(x=>{const boss=mesh(new THREE.CylinderGeometry(.75,.75,.4,28),alu);boss.rotation.z=Math.PI/2;boss.position.set(x*.985,0,0);handle.add(boss);
+  const arm=mesh(new THREE.BoxGeometry(.45,.7,HL),handleMat);arm.position.set(x,0,HL/2);handle.add(arm);});
+const bar=mesh(new THREE.CylinderGeometry(.42,.42,W+1.55,24),handleMat);bar.rotation.z=Math.PI/2;bar.position.set(0,0,HL);handle.add(bar);
+const grip=mesh(new THREE.CylinderGeometry(.62,.62,10,28),rubber);grip.rotation.z=Math.PI/2;grip.position.set(0,0,HL);handle.add(grip);
+const H_OPEN=THREE.MathUtils.degToRad(14), H_LOCK=-Math.atan2(LOCK.x,LOCK.y);
+
+/* ---------- five square parts ---------- */
+function topTex(k){return canvasTex(256,256,(x,w,h)=>{x.fillStyle=k==='solar'?'#1b2e57':'#ece8de';x.fillRect(0,0,w,h);
+  if(k==='solar'){x.drawImage(solarTex.image,8,8,240,240);}
+  else{x.fillStyle='#163a42';rrect(x,22,22,212,212,26);x.fill();drawIcon(x,k,128,128,1.15);}});}
+const PARTS={};
+['solar','battery','lamp','switch','house'].forEach((k,i)=>{
+  const g=new THREE.Group();device.add(g);
+  const b=mesh(slab(PART,PART,.75,.5,.12),abs);g.add(b);
+  const t=mesh(new THREE.PlaneGeometry(PART-.5,PART-.5),new THREE.MeshStandardMaterial({map:topTex(k),roughness:k==='solar'?.25:.5,metalness:k==='solar'?.3:0}),false);
+  t.rotation.x=-Math.PI/2;t.position.y=.755;g.add(t);
+  if(k==='lamp'){const lm=new THREE.MeshStandardMaterial({color:0xfff2c4,emissive:0xffc94a,emissiveIntensity:0,roughness:.25,transparent:true,opacity:.9});
+    const d=mesh(new THREE.CircleGeometry(1.3,40),lm,false);d.rotation.x=-Math.PI/2;d.position.y=.758;g.add(d);PARTS.lampMat=lm;
+    const pl=new THREE.PointLight(0xffc35a,0,14,2);pl.position.y=1.4;g.add(pl);PARTS.lampLight=pl;}
+  PARTS[k]={k,g,dock:new THREE.Vector3(POCKET_X[i],D,TRAY_Z),from:new THREE.Vector3(),to:new THREE.Vector3(),pos:new THREE.Vector3(POCKET_X[i],D,TRAY_Z),gz:TRAY_Z-2.05,k01:0};
+  g.position.copy(PARTS[k].dock);
+});
+
+/* ---------- cords ---------- */
+const cords={};
+Object.keys(PARTS).filter(k=>PARTS[k].g).forEach(k=>{const m=new THREE.Mesh(new THREE.BufferGeometry(),cordMat);m.castShadow=true;m.visible=false;device.add(m);cords[k]=m;});
+const tA=new THREE.Vector3(),tB=new THREE.Vector3(),tM=new THREE.Vector3();
+function updateCord(k){const p=PARTS[k],m=cords[k];
+  const away=p.g.position.distanceTo(p.dock);
+  if(away<.3){m.visible=false;return;}m.visible=true;
+  tA.set(p.dock.x,D+.1,p.gz);tB.set(p.g.position.x,p.g.position.y+.35,p.g.position.z+PART/2);
+  const len=tA.distanceTo(tB);tM.addVectors(tA,tB).multiplyScalar(.5);tM.y=Math.max(tA.y,tB.y)+.2+len*.05;
+  const curve=new THREE.CatmullRomCurve3([tA.clone(),new THREE.Vector3().lerpVectors(tA,tM,.5).setY(tA.y+.25),tM.clone(),tB.clone()]);
+  m.geometry.dispose();m.geometry=new THREE.TubeGeometry(curve,36,.09,7,false);}
+
+/* ---------- average adult hand for scale (≈19 cm long, 8.5 cm wide) ---------- */
+const skin=new THREE.MeshStandardMaterial({color:0xb9b2a7,roughness:.62});
+const hand=new THREE.Group();hand.position.set(HW+10.2,0,1.5);hand.rotation.y=.1;scene.add(hand);
+const palm=mesh(slab(8.5,10.2,2.4,2.8,.9),skin);palm.position.z=0;hand.add(palm);
+function digit(x,z,len,r,yaw){const g=new THREE.Group();g.position.set(x,1.2,z);g.rotation.y=yaw||0;
+  const tilt=-Math.asin(Math.min(.9,(1.2-r)/len));g.rotation.x=tilt;
+  const L=len-r;const c=mesh(new THREE.CylinderGeometry(r*.92,r,L,20),skin);c.rotation.x=Math.PI/2;c.position.z=-L/2;g.add(c);
+  const tip=mesh(new THREE.SphereGeometry(r*.92,20,14),skin);tip.position.z=-L;g.add(tip);
+  const kn=mesh(new THREE.SphereGeometry(r*1.04,20,14),skin);g.add(kn);hand.add(g);}
+digit(-2.9,-4.6,7.3,.85,.05);digit(-.95,-5,8.1,.88,0);digit(.98,-4.8,7.6,.84,-.03);digit(2.9,-4.2,6.0,.74,-.1);
+digit(-4.0,.8,6.2,1.0,.85);
+const arm=mesh(new THREE.CylinderGeometry(2.6,2.9,11,28),skin);arm.geometry.rotateX(Math.PI/2);arm.scale.set(1.15,.72,1);arm.position.set(0,1.5,10);hand.add(arm);
+
+/* ---------- state ---------- */
+let chosen=['solar','battery','lamp'];
+const clamp01=v=>Math.min(1,Math.max(0,v));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+let s=0,target=0,swapT=1;
+function setTargets(){Object.values(PARTS).forEach(p=>{if(!p.g)return;p.from.copy(p.g.position);const i=chosen.indexOf(p.k);
+  p.to.copy(i<0?p.dock:new THREE.Vector3(CRADLE_X[i],D+.075,BED_Z));});swapT=0;}
+Object.values(PARTS).forEach(p=>{if(!p.g)return;const i=chosen.indexOf(p.k);p.to.copy(i<0?p.dock:new THREE.Vector3(CRADLE_X[i],D+.075,BED_Z));p.from.copy(p.to);p.g.position.copy(p.to);});
+const tmp=new THREE.Vector3();
+function apply(){
+  const kOut=1-ease(clamp01(s/.32));
+  const sw=ease(clamp01(swapT));
+  Object.values(PARTS).forEach(p=>{if(!p.g)return;
+    tmp.lerpVectors(p.from,p.to,sw);tmp.y+=Math.sin(Math.PI*sw)*1.6*(p.from.distanceTo(p.to)>.1?1:0);
+    p.g.position.lerpVectors(p.dock,tmp,kOut);p.g.position.y+=Math.sin(Math.PI*kOut)*1.5*(tmp.distanceTo(p.dock)>.1?1:0);
+    updateCord(p.k);});
+  const lidK=ease(clamp01((s-.34)/.44));
+  lid.rotation.x=-THREE.MathUtils.degToRad(110)*(1-lidK);
+  const hK=ease(clamp01((s-.82)/.18));
+  handle.rotation.x=THREE.MathUtils.lerp(H_OPEN,H_LOCK,hK);
+  const seated=kOut>.97&&sw>.97;
+  const now=CRADLE_X.map((_,i)=>seated&&!!chosen[i]);
+  if(now.some((v,i)=>v!==placed[i])||SLOTS.some((k,i)=>k!==chosen[i])){placed=now;SLOTS.splice(0,3,...chosen.concat([null,null,null]).slice(0,3));drawScreen();}
+  LEDS.forEach((m,i)=>{m.emissiveIntensity=placed[i]?2.2:0;m.emissive.setHex(placed[i]&&!['solar','battery','lamp'].includes(chosen[i])?0xe0703e:0x3fd17f);});
+  const ok=placed.every(v=>v)&&['solar','battery','lamp'].every(k=>chosen.includes(k));
+  PARTS.lampMat.emissiveIntensity=ok?2.4:0;PARTS.lampLight.intensity=ok?1.2:0;
+  screenMat.emissiveIntensity=.85*(1-lidK*.9);
+  document.getElementById('state').textContent=s<.02?'In use':s<.33?'Parts docking':s<.8?'Lid folding':s<.99?'Locking handle':'Closed & locked';
+}
+
+/* ---------- labels ---------- */
+const tagWrap=document.getElementById('tags');
+const tagDefs=[
+  ()=>lid.localToWorld(new THREE.Vector3(0,-.3,15.5)),
+  ()=>new THREE.Vector3(HW-1.5,RIM_TOP+.6,-HD-.3),
+  ()=>new THREE.Vector3(-12.6,D+.4,BED_Z-3.4),
+  ()=>new THREE.Vector3(-12.9,D+.4,TRAY_Z+2.7),
+  ()=>{const m=Object.values(cords).find(c=>c.visible);if(!m)return null;m.geometry.computeBoundingBox();const v=new THREE.Vector3();m.geometry.boundingBox.getCenter(v);return v.setY(m.geometry.boundingBox.max.y+.3);},
+  ()=>handle.localToWorld(new THREE.Vector3(9,0,HL)),
+  ()=>new THREE.Vector3(CRADLE_X[2]+3.4,D+.4,BED_Z)
+];
+const tags=tagDefs.map((_,i)=>{const d=document.createElement('div');d.className='tag';d.textContent=i+1;d.setAttribute('aria-hidden','true');tagWrap.appendChild(d);return d;});
+const dimDefs=[
+  {t:'Average adult hand · 19 × 8.5 cm',f:()=>hand.localToWorld(new THREE.Vector3(0,3.2,-11)),hand:true},
+  {t:'Case · 28.4 × 20 cm',f:()=>new THREE.Vector3(-HW,1.2,HD+1.8)},
+  {t:'Part · 4.4 cm square',f:()=>PARTS.switch.g.position.clone().add(new THREE.Vector3(0,1.6,2.6))}
+];
+const dims=dimDefs.map(d=>{const el=document.createElement('div');el.className='dimlabel';el.textContent=d.t;el.setAttribute('aria-hidden','true');tagWrap.appendChild(el);return el;});
+const pv=new THREE.Vector3();
+function project(el,p,ox,oy,show){if(!show||!p){el.style.opacity=0;return;}pv.copy(p).project(camera);if(pv.z>=1){el.style.opacity=0;return;}
+  el.style.opacity=1;el.style.transform=`translate(${(pv.x*.5+.5)*stage.clientWidth-ox}px,${(-pv.y*.5+.5)*stage.clientHeight-oy}px)`;}
+function placeTags(){const open=s<.02;
+  tags.forEach((el,i)=>project(el,tagDefs[i](),13,13,open));
+  dims.forEach((el,i)=>project(el,dimDefs[i].f(),el.offsetWidth/2,el.offsetHeight/2,(!dimDefs[i].hand||hand.visible)&&(i!==2||open)));}
+
+/* ---------- UI ---------- */
+const fold=document.getElementById('fold'),toggle=document.getElementById('toggle'),help=document.getElementById('help');
+fold.addEventListener('input',()=>{target=s=fold.value/1000;syncToggle();});
+toggle.addEventListener('click',()=>{target=target>.5?0:1;if(reduceMotion)s=target;syncToggle();});
+function syncToggle(){toggle.textContent=target>.5?'Open it':'Close it';}
+const handBtn=document.getElementById('hand');
+handBtn.addEventListener('click',()=>{hand.visible=!hand.visible;handBtn.setAttribute('aria-pressed',hand.visible);handBtn.textContent='Hand: '+(hand.visible?'on':'off');});
+document.getElementById('reset').addEventListener('click',()=>{camera.position.copy(HOME.pos);controls.target.copy(HOME.target);});
+const chips=[...document.querySelectorAll('.choose button')];
+function syncChips(){chips.forEach(b=>{const on=chosen.includes(b.dataset.p);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  const ok=['solar','battery','lamp'].every(k=>chosen.includes(k));
+  help.textContent=chosen.length<3?`${3-chosen.length} cradle${chosen.length===2?'':'s'} free. Pick another part.`:ok?'Sun panel, battery and lamp: the lamp lights up.':'Three cradles are full, but this set cannot light the lamp. The wrong part shows orange.';}
+chips.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.p;
+  if(chosen.includes(k))chosen=chosen.filter(v=>v!==k);
+  else{if(chosen.length>=3)chosen.shift();chosen.push(k);}
+  if(target>.5){target=0;syncToggle();}
+  setTargets();syncChips();}));
+syncChips();
+
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<560?44:32;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(stage);resize();
+
+let last=performance.now(),dirty=true;
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(s!==target){const step=dt/3.2;s=Math.abs(target-s)<step?target:s+Math.sign(target-s)*step;fold.value=Math.round(s*1000);dirty=true;}
+  if(swapT<1){swapT=reduceMotion?1:Math.min(1,swapT+dt/.9);dirty=true;}
+  if(dirty){apply();dirty=false;}
+  controls.update();renderer.render(scene,camera);placeTags();requestAnimationFrame(loop);}
+apply();requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>
