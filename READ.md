@@ -1,20 +1,20 @@
-# 🥪 Sandwich Maker 5000 - Project Plan
+#  Solar and Community Bridge 5000 (SCB 5000)- Project Plan
 ## Building Trust in Solar Energy in Rural South Africa
 
 ## 1. Project Overview
 
 ### 1.1. What is our current idea?
-The Sandwich Maker is an interactive, portable educational system developed in Hagenberg, Austria, with the goal of supporting the adoption of solar energy in rural communities in South Africa.
+The Solar and Community Bridge 5000 is an interactive, portable educational system developed in Hagenberg, Austria, with the goal of supporting the adoption of solar energy in rural communities in South Africa.
 
 The project addresses an important challenge in the energy transition: **building understanding, confidence, and trust in solar-powered electricity systems.** For communities considering a transition to a solar-powered grid, understanding how electricity is generated, stored, distributed, and used can help people make informed decisions about their energy future.
 
-The Sandwich Maker provides a hands-on experience that introduces the fundamentals of electricity and solar energy through physical interaction and digital guidance. By allowing community members to experiment with simplified electrical systems, the project aims to make unfamiliar technology more understandable and approachable.
+The SCB 5000 provides a hands-on experience that introduces the fundamentals of electricity and solar energy through physical interaction and digital guidance. By allowing community members to experiment with simplified electrical systems, the project aims to make unfamiliar technology more understandable and approachable.
 
 The system consists of a portable suitcase with two main sections and a separate docking station. The bottom section contains the electronics and a magnetic interaction surface, while the upper section contains a touchscreen with educational software. Magnetic components allow users to interact with simplified electrical configurations, while the touchscreen explains what happens and why.
 
 The docking station incorporates a solar panel to demonstrate how sunlight can be converted into electrical energy and used to charge the system.
 
-Ultimately, the Sandwich Maker aims to serve as a **bridge between solar technology and the community**, supporting conversations about the benefits, practical considerations, and reliability of a potential community-wide solar grid.
+Ultimately, the SCB 5000 aims to serve as a **bridge between solar technology and the community**, supporting conversations about the benefits, practical considerations, and reliability of a potential community-wide solar grid.
 
 ### 1.2. How did we get to the main idea?
 Before we came to the final conclusion of the idea we wanted to work on. The team created a few ideas before, pitched all the ideas and creating a final outcome. The following 3 ideas were presented:
@@ -53,11 +53,11 @@ The design should therefore prioritize:
 - Locally relevant languages and examples.
 - Respect for existing community knowledge, concerns, and decision-making processes.
 
-The Sandwich Maker should not assume that communities are opposed to solar energy. Instead, it should provide a neutral and welcoming way to explore the technology, understand its implications, and discuss whether it meets local needs.
+The SCB 5000 should not assume that communities are opposed to solar energy. Instead, it should provide a neutral and welcoming way to explore the technology, understand its implications, and discuss whether it meets local needs.
 
 ## 4. System Architecture
 
-The Sandwich Maker consists of three main components.
+The SCB 5000 consists of three main components.
 
 ### 4.1. Bottom Section - Interactive Electrical System
 
@@ -133,7 +133,7 @@ In addition to its practical function, it offers a real-world demonstration of s
 
 ### 4.4. Possible Electrical Solution
 
-The electrical solution should support the Sandwich Maker's educational purpose while remaining reliable, safe, portable, and easy to maintain. The following components are possible solutions that can be investigated during the prototyping phase.
+The electrical solution should support the educational purpose while remaining reliable, safe, portable, and easy to maintain. The following components are possible solutions that can be investigated during the prototyping phase.
 
 #### Magnetic Keys - NFC Reading
 
@@ -161,7 +161,7 @@ The software should use simple visualizations, clear instructions, and locally r
 
 #### Battery - Portable Power Supply
 
-A rechargeable battery supplies power to the electronic components, allowing the Sandwich Maker to operate independently of a permanent power connection.
+A rechargeable battery supplies power to the electronic components, allowing the device to operate independently of a permanent power connection.
 
 - **Technology:** A rechargeable battery selected according to the power requirements of the touchscreen, microcontroller, NFC readers, and other electronics.
 - **Power management:** Suitable charging and protection electronics regulate charging and help protect against overcharging, excessive discharge, overcurrent, and short circuits.
@@ -212,7 +212,7 @@ Before creating the final system, it's good to experiment with the provided hard
 
 ## 5. Community Engagement Strategy
 
-The Sandwich Maker should be used as part of a broader community engagement process rather than as a standalone sales or persuasion tool.
+The system should be used as part of a broader community engagement process rather than as a standalone sales or persuasion tool.
 
 The goal is to help residents understand the technology, express their concerns, and participate in discussions about the proposed energy system.
 
@@ -231,7 +231,7 @@ Topics may include:
 
 ### Phase 2 - Demonstrate and Explore
 
-Introduce the Sandwich Maker and allow participants to interact with the physical components.
+Introduce the machine and allow participants to interact with the physical components.
 
 Rather than presenting a one-way explanation, invite participants to build simple configurations, predict what will happen, and observe the results.
 
@@ -449,7 +449,7 @@ The project is considered complete when:
 
 ## 13. Long-Term Vision
 
-The Sandwich Maker is intended to be more than a demonstration device. It is a practical tool for making solar technology understandable and supporting meaningful dialogue between communities and the people responsible for implementing energy infrastructure.
+The SCB 5000 is intended to be more than a demonstration device. It is a practical tool for making solar technology understandable and supporting meaningful dialogue between communities and the people responsible for implementing energy infrastructure.
 
 By combining hands-on experimentation, accessible explanations, and community participation, the project aims to help residents evaluate the potential of a solar-powered grid with greater knowledge and confidence.
 
